@@ -1,0 +1,88 @@
+/* Kroje pisma trzymamy lokalnie: szybciej i bez łączenia z Google Fonts. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-pl-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-017F, U+0218-021B;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora-pl-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-017F, U+0218-021B;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-ink-950 text-paper-100 antialiased;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid theme("colors.accent.light");
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-paper-100;
+  }
+}
+
+/* Animacja wejścia sekcji (Reveal.tsx) — istnieje WYŁĄCZNIE tutaj, w bloku
+   prefers-reduced-motion: no-preference. Dla osób z ustawionym ograniczeniem
+   ruchu w systemie ta reguła się nie stosuje, więc nawet gdyby JS dodał klasę
+   .reveal-pending, nie miałaby żadnego efektu — treść zostaje od razu w pełni
+   widoczna. Animowane są wyłącznie opacity/transform (praca kompozytora GPU),
+   więc zero wpływu na layout i CLS. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
