@@ -16,7 +16,7 @@ Otwórz http://localhost:3000.
 1. **Dane firmy: `src/data/site.ts`.** Telefon, e-mail i miejscowość są wpisane. Uzupełnij pełną nazwę, ulicę, kod i NIP. Domena, godziny, profile, link do opinii, Menedżer tagów, GA4 i Search Console są w tym samym pliku.
 2. **Formularz: `.env.local`** (wzór: `.env.example`; na serwerze: Environment Variables).
    - Domena strony jest w `src/data/site.ts` (pole `domain`). Sprawdź ją przed publikacją, bo trafia do Google.
-   - Formularz: dane SMTP skrzynki albo własny adres Formspree. Bez tego klient widzi komunikat, że zapytanie nie zostało wysłane. Zdjęcia (do 5, razem do 4 MB) przychodzą jako załączniki tylko przy SMTP.
+   - Formularz: wpisz `SMTP_PASS` (hasło do skrzynki). Adres i serwer są w `src/data/site.ts`. Zamiast tego możesz podać własny adres Formspree. Bez tego klient widzi komunikat, że zapytanie nie zostało wysłane. Zdjęcia (do 5, razem do 4 MB) przychodzą jako załączniki tylko przy SMTP.
 3. **Polityki prywatności i cookies** to wzory dopasowane do działania strony. Powinien je sprawdzić prawnik.
 
 ## Realizacje: dwa sposoby
@@ -50,7 +50,7 @@ Po publikacji dodaj domenę w Google Search Console i zgłoś `/sitemap.xml`. W 
 ## Google
 
 - **Menedżer tagów albo GA4:** wpisz `gtmId` **albo** `ga4Id` w `src/data/site.ts`. Baner zgody pojawi się sam. Bez zgody nic nie jest wysyłane.
-- **Zdarzenia:** `generate_lead` (wysłany formularz), `click_to_call` (telefon), `cta_click` (przycisk wyceny), `click_email`, `form_start`.
+- **Zdarzenia:** `generate_lead` (wysłany formularz), `click_to_call` (telefon), `cta_click` (przycisk wyceny), `click_email`, `click_whatsapp`, `form_start`.
 - **Opinie:** wpisz `googleReviewUrl`. Adres `/opinia` (z kodu QR) przekieruje klienta do Google. Bez linku prowadzi na stronę kontaktu.
 
 ## Prawa do obrazów i krojów pisma

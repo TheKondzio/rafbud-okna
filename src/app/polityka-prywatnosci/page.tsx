@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { addressLine, site } from "@/data/site";
+import { addressLine, site, whatsappHref } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,7 +17,8 @@ export default function PolitykaPrywatnosci() {
     <LegalPage
       title="Polityka prywatności"
       path="/polityka-prywatnosci"
-      notice={!complete && <>Dokument jest niekompletny. Uzupełnij pełną nazwę, adres i&nbsp;e-mail firmy w&nbsp;pliku src/data/site.ts, zanim opublikujesz stronę.</>}
+      // Przypomnienie dla właściciela. Widać je tylko przy pracy nad stroną, nigdy na opublikowanej.
+      notice={process.env.NODE_ENV !== "production" && !complete && <>Dokument jest niekompletny. Uzupełnij pełną nazwę, adres i&nbsp;e-mail firmy w&nbsp;pliku src/data/site.ts, zanim opublikujesz stronę.</>}
     >
       <h2>Kto odpowiada za Twoje dane</h2>
       <p>
@@ -32,6 +33,7 @@ export default function PolitykaPrywatnosci() {
       <ul>
         <li><strong>Formularz wyceny:</strong> imię i&nbsp;nazwisko, numer telefonu, miejscowość, rodzaj usługi, treść wiadomości i&nbsp;zdjęcia, jeśli je dołączysz. Używamy ich, żeby odpowiedzieć i&nbsp;przygotować wycenę. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania przed zawarciem umowy podejmowane na Twoje żądanie (art. 6 ust. 1 lit. b RODO).</li>
         <li><strong>Telefon i&nbsp;e-mail:</strong> dane podane w&nbsp;rozmowie lub wiadomości przetwarzamy w&nbsp;tym samym celu.</li>
+        {whatsappHref && <li><strong>WhatsApp:</strong> jeśli do nas napiszesz, zobaczymy Twój numer, nazwę profilu i&nbsp;treść wiadomości. Użyjemy ich, żeby odpowiedzieć. Dane przetwarza też WhatsApp Ireland Limited na własnych zasadach.</li>}
         <li><strong>Bezpieczeństwo:</strong> serwer przetwarza adres IP, żeby ograniczać spam i&nbsp;nadużycia. To nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
         <li><strong>Realizacja zlecenia:</strong> gdy zawrzemy umowę, przetwarzamy dane potrzebne do jej wykonania i&nbsp;rozliczenia (art. 6 ust. 1 lit. b i&nbsp;c RODO).</li>
       </ul>

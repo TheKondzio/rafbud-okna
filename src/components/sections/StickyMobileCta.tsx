@@ -1,14 +1,20 @@
-import { AskLink, PhoneLink } from "@/components/ui/ContactLinks";
-import { IconPhone } from "@/components/ui/icons";
+import { PhoneLink, WhatsAppLink } from "@/components/ui/ContactLinks";
+import { IconPhone, IconWhatsapp } from "@/components/ui/icons";
+import { site } from "@/data/site";
+import { cn } from "@/lib/cn";
 
-/** Przyklejony dolny pasek na telefonie i tablecie. */
+const kolo = "flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_8px_20px_rgb(0_0_0/0.35)] transition-transform hover:scale-105 active:scale-95";
+
+/** Dwa pływające przyciski w prawym dolnym rogu: WhatsApp i telefon. */
 export function StickyMobileCta() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ink-700 bg-ink-950 pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <PhoneLink place="pasek-mobilny" className="flex items-center justify-center gap-2 py-4 text-sm font-bold tracking-wide text-paper-100">
-        <IconPhone className="h-5 w-5" /> ZADZWOŃ
+    <div className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-5 z-40 flex flex-col gap-3 lg:right-6">
+      <WhatsAppLink place="przycisk-plywajacy" label="Napisz na WhatsApp" className={cn(kolo, "bg-whatsapp")}>
+        <IconWhatsapp className="h-7 w-7" />
+      </WhatsAppLink>
+      <PhoneLink place="przycisk-plywajacy" label={`Zadzwoń: ${site.phone}`} className={cn(kolo, "bg-accent")}>
+        <IconPhone className="h-6 w-6" />
       </PhoneLink>
-      <AskLink place="pasek-mobilny" className="flex items-center justify-center bg-accent py-4 text-sm font-bold tracking-wide text-white">DARMOWA WYCENA</AskLink>
     </div>
   );
 }

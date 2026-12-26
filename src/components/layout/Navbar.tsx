@@ -19,10 +19,10 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-ink-800/80 bg-ink-950/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <Link href="/" className="shrink-0" aria-label="RAF-BUD, strona główna">
-          <Logo />
+          <Logo className="lg:max-xl:h-10" />
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav className="hidden items-center gap-3.5 whitespace-nowrap lg:flex xl:gap-7">
           {navLinks.map((link) =>
             link.children ? (
               // Dropdown desktop: panel jest ZAWSZE w DOM (crawlable, działa bez JS),
@@ -30,7 +30,7 @@ export function Navbar() {
               <div key={link.href} className="group relative">
                 <Link
                   href={link.href}
-                  className="flex items-center gap-1 py-2 text-sm font-medium text-paper-300 transition-colors hover:text-paper-100"
+                  className="flex items-center gap-1 py-2 text-[13px] font-medium text-paper-300 transition-colors xl:text-sm hover:text-paper-100"
                 >
                   {link.label}
                   <IconChevronDown className="h-3.5 w-3.5" />
@@ -52,7 +52,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-paper-300 transition-colors hover:text-paper-100"
+                className="text-[13px] font-medium text-paper-300 transition-colors xl:text-sm hover:text-paper-100"
               >
                 {link.label}
               </Link>
@@ -60,14 +60,14 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex xl:gap-4">
           {site.phone && (
-            <PhoneLink place="naglowek" className="hidden items-center gap-2 whitespace-nowrap text-sm font-medium text-paper-100 hover:text-accent-light lg:flex">
+            <PhoneLink place="naglowek" className="hidden items-center gap-2 whitespace-nowrap text-[13px] font-medium text-paper-100 hover:text-accent-light lg:flex xl:text-sm">
               <IconPhone className="h-4 w-4" />
               {site.phone}
             </PhoneLink>
           )}
-          <AskLink place="naglowek" className={cn(btnPrimary, "whitespace-nowrap text-xs")}>Bezpłatna wycena</AskLink>
+          <AskLink place="naglowek" className={cn(btnPrimary, "whitespace-nowrap text-xs lg:max-xl:px-4")}>Bezpłatna wycena</AskLink>
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">

@@ -7,9 +7,9 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { AskLink, PhoneLink } from "@/components/ui/ContactLinks";
+import { AskLink, PhoneLink, WhatsAppLink } from "@/components/ui/ContactLinks";
 import { btnPrimary, btnSecondary } from "@/components/ui/buttonStyles";
-import { IconPhone } from "@/components/ui/icons";
+import { IconWhatsapp, IconPhone } from "@/components/ui/icons";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { WarmInstallDiagram } from "@/components/sections/WarmInstallDiagram";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -100,6 +100,9 @@ export async function ServicePageTemplate({ service }: { service: Service }) {
                 <h2 className="font-display text-xl font-bold text-paper-100">Bezpłatna wycena</h2>
                 <p className="mb-6 mt-2 text-sm text-paper-300">Opisz sprawę, a&nbsp;oddzwonimy i&nbsp;ustalimy szczegóły.</p>
                 <LeadForm usluga={service.navLabel} compact />
+                <WhatsAppLink place={`${service.slug}-panel`} className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-paper-100 hover:text-accent-light">
+                  <IconWhatsapp className="h-5 w-5 text-whatsapp" /> Wolisz napisać? WhatsApp
+                </WhatsAppLink>
                 {site.phone && (
                   <PhoneLink place={`${service.slug}-panel`} className="mt-5 flex items-center justify-center gap-2 border-t border-ink-800 pt-5 font-display text-lg font-bold text-paper-100 hover:text-accent-light">
                     <IconPhone className="h-5 w-5 text-accent-light" /> {site.phone}

@@ -1,6 +1,6 @@
-import { EmailLink, PhoneLink } from "@/components/ui/ContactLinks";
+import { EmailLink, PhoneLink, WhatsAppLink } from "@/components/ui/ContactLinks";
 import { IconMail, IconPhone, IconPin, IconWhatsapp } from "@/components/ui/icons";
-import { addressLine, site, whatsappHref } from "@/data/site";
+import { addressLine, site } from "@/data/site";
 
 const card = "flex items-center gap-4 rounded border border-ink-800 bg-ink-900 p-5 transition-colors hover:border-accent/60";
 const icon = "flex h-11 w-11 shrink-0 items-center justify-center rounded bg-ink-800 text-accent-light";
@@ -23,12 +23,13 @@ export function ContactCards() {
           Miejsce na duży przycisk telefoniczny. Pojawi się po wpisaniu numeru w&nbsp;pliku src/data/site.ts.
         </p>
       )}
-      {whatsappHref && (
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={card}>
-          <span className={icon}><IconWhatsapp className="h-5 w-5" /></span>
-          <span className="font-medium">Napisz na WhatsApp</span>
-        </a>
-      )}
+      <WhatsAppLink place="kontakt" className={card}>
+        <span className={icon}><IconWhatsapp className="h-6 w-6 text-whatsapp" /></span>
+        <span>
+          <span className="block font-medium">Napisz na WhatsApp</span>
+          <span className="block text-sm text-paper-300">Możesz od razu wysłać zdjęcia okien</span>
+        </span>
+      </WhatsAppLink>
       {site.email && (
         <EmailLink place="kontakt" className={card}>
           <span className={icon}><IconMail className="h-5 w-5" /></span>

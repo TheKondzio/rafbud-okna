@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 
 /** Kategorie realizacji: nazwa, folder na zdjęcia i usługi, przy których się pokazują. */
 export const categoryMap: { name: ProjectCategory; folder: string; services: string[] }[] = [
-  { name: "Okna i przeszklenia", folder: "okna-i-przeszklenia", services: ["okna-krakow"] },
+  { name: "Okna i przeszklenia", folder: "okna-i-przeszklenia", services: ["okna-krakow", "okna-aluminiowe-krakow"] },
   { name: "Montaż w domach", folder: "montaz-w-domach", services: ["montaz-okien-krakow"] },
   { name: "Wymiana starych okien", folder: "wymiana-starych-okien", services: ["wymiana-okien-krakow"] },
   { name: "Drzwi tarasowe", folder: "drzwi-tarasowe", services: ["drzwi-balkonowe-krakow"] },

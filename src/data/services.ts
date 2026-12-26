@@ -86,7 +86,7 @@ export const services: Service[] = [
     ],
     relatedSlugs: [
       "montaz-okien-krakow",
-      "wymiana-okien-krakow",
+      "okna-aluminiowe-krakow",
       "drzwi-balkonowe-krakow"
     ],
     benefits: [
@@ -95,6 +95,104 @@ export const services: Service[] = [
       "Możesz od razu zamówić montaż, parapety i moskitiery, bez szukania kolejnych firm."
     ],
     areaNote: "Okna mierzymy i dostarczamy w Krakowie oraz okolicy: do domów, mieszkań w blokach i kamienic."
+  },
+  {
+    slug: "okna-aluminiowe-krakow",
+    navLabel: "Okna aluminiowe",
+    onHomepage: false,
+    tileTitle: "Okna aluminiowe",
+    tileDescription: "Duże przeszklenia, okna i drzwi tarasowe w smukłych ramach z aluminium.",
+    image: "/img/duze-przeszklenie-parteru.jpg",
+    imageAlt: "Parter domu z przeszkleniem na całą ścianę w ciemnych, smukłych ramach",
+    heroTitle: "Okna aluminiowe w Krakowie",
+    heroSubtitle: "Duże szyby, smukłe ramy i dużo światła. Mierzymy, doradzamy i montujemy okna oraz przeszklenia aluminiowe.",
+    metaTitle: "Okna aluminiowe Kraków – przeszklenia z montażem",
+    metaDescription: "Okna aluminiowe w Krakowie: duże przeszklenia, drzwi tarasowe i narożniki w smukłych ramach. Pomiar, sprzedaż i montaż. Zapytaj o bezpłatną wycenę.",
+    scopeTitle: "Co możesz zamówić",
+    scope: [
+      {
+        title: "Duże przeszklenia",
+        description: "Szyby na całą wysokość pomieszczenia."
+      },
+      {
+        title: "Okna narożne",
+        description: "Widok z dwóch stron i więcej światła."
+      },
+      {
+        title: "Drzwi tarasowe",
+        description: "Przesuwne lub otwierane na zewnątrz i do środka."
+      },
+      {
+        title: "Okna otwierane",
+        description: "Rozwierne i rozwierno-uchylne."
+      },
+      {
+        title: "Okna stałe",
+        description: "Same szyby w ramie, tam gdzie nie trzeba otwierać."
+      },
+      {
+        title: "Pomiar i montaż",
+        description: "Sprawdzamy otwór i zamawiamy na wymiar."
+      }
+    ],
+    sections: [
+      {
+        title: "Aluminium czy PCV?",
+        paragraphs: [
+          "Aluminium jest sztywniejsze, więc rama może być węższa, a szyba większa. Dlatego wybiera się je do wysokich przeszkleń, narożników i szerokich drzwi tarasowych. PCV jest zwykle tańsze i dobrze sprawdza się w oknach o typowych wymiarach.",
+          "Nie trzeba wybierać jednego materiału do całego domu. Często rozsądnie jest dać aluminium od strony tarasu, a PCV w sypialniach i łazience."
+        ]
+      },
+      {
+        title: "Czy przez aluminiowe okna ucieka ciepło?",
+        paragraphs: [
+          "Samo aluminium łatwo przewodzi ciepło. Dlatego w oknach do domu profil jest przedzielony przekładką termiczną, która oddziela stronę zewnętrzną od wewnętrznej. Profile bez przekładki nadają się tylko do pomieszczeń nieogrzewanych.",
+          "Porównując oferty, patrz na współczynnik Uw całego okna, a nie samej szyby. Przy dużych przeszkleniach od południa zapytaj też o szyby chroniące przed słońcem."
+        ]
+      },
+      {
+        title: "Duża szyba wymaga planu",
+        paragraphs: [
+          "Wielkie tafle są ciężkie. Przed zamówieniem sprawdzamy, jak wnieść szybę, czy jest dojazd i na czym oprze się rama. Najlepiej porozmawiać o tym jeszcze na etapie projektu lub stanu surowego, bo wtedy łatwo poprawić otwór i poziom progu."
+        ]
+      }
+    ],
+    priceFactors: [
+      "wymiary i ciężar szyb",
+      "sposób otwierania, zwłaszcza drzwi przesuwne",
+      "kolor profili",
+      "rodzaj szyb",
+      "dostęp do miejsca montażu"
+    ],
+    faq: [
+      {
+        question: "Czy okna aluminiowe są droższe od PCV?",
+        answer: "Zwykle tak, zwłaszcza przy dużych szybach i drzwiach przesuwnych. Możemy przygotować wycenę obu wariantów, żeby łatwo było porównać."
+      },
+      {
+        question: "Czy aluminium nadaje się do domu mieszkalnego?",
+        answer: "Tak, jeśli profile mają przekładkę termiczną, a okno jest szczelnie zamontowane."
+      },
+      {
+        question: "Czy można połączyć okna aluminiowe i PCV w jednym domu?",
+        answer: "Tak. Trzeba tylko dobrać kolor i podział, żeby okna wyglądały spójnie na elewacji."
+      },
+      {
+        question: "Kiedy najlepiej zgłosić się po duże przeszklenie?",
+        answer: "Jak najwcześniej, najlepiej przy projekcie lub w stanie surowym. Wtedy można jeszcze dopasować otwór, nadproże i próg."
+      }
+    ],
+    relatedSlugs: [
+      "okna-krakow",
+      "drzwi-balkonowe-krakow",
+      "montaz-okien-krakow"
+    ],
+    benefits: [
+      "Więcej światła, bo ramy zajmują mniej miejsca.",
+      "Można zrobić większe szyby niż w typowym oknie PCV.",
+      "Sztywne profile dobrze znoszą duże skrzydła drzwi tarasowych."
+    ],
+    areaNote: "Okna i przeszklenia aluminiowe mierzymy i montujemy w Krakowie i okolicy, głównie w domach nowych, rozbudowywanych i remontowanych."
   },
   {
     slug: "montaz-okien-krakow",
@@ -1138,7 +1236,7 @@ export const services: Service[] = [
     relatedSlugs: [
       "regulacja-okien-krakow",
       "montaz-moskitier-krakow",
-      "okna-krakow"
+      "okna-aluminiowe-krakow"
     ],
     benefits: [
       "Drzwi nie zahaczają o próg i zamykają się jedną ręką.",

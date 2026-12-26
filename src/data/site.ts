@@ -15,7 +15,10 @@ export const site = {
   phone: "+48 508 913 198",
   email: "rafal.kadziola@rafbud.com.pl",
   // true = pokaż też kontakt przez WhatsApp (na numer wpisany wyżej)
-  whatsapp: false,
+  whatsapp: true,
+  // Serwer poczty wychodzącej dla formularza (netart.com). To nie jest tajne.
+  // Hasło do skrzynki wpisuje się TYLKO w Vercel: Environment Variables → SMTP_PASS.
+  mail: { host: "rafbud.netart.com", port: 465 },
   // np. "Poniedziałek–piątek, 8:00–17:00" oraz to samo dla Google, np. "Mo-Fr 08:00-17:00"
   hours: "",
   hoursSchema: "",

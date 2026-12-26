@@ -3,8 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { navLinks } from "@/data/nav";
 import { services } from "@/data/services";
 import { localSeoPages } from "@/data/localSeo";
-import { addressLine, site } from "@/data/site";
-import { AskLink, PhoneLink, EmailLink } from "@/components/ui/ContactLinks";
+import { addressLine, site, whatsappHref } from "@/data/site";
+import { AskLink, PhoneLink, EmailLink, WhatsAppLink } from "@/components/ui/ContactLinks";
 import { Logo } from "@/components/layout/Logo";
 import { CookieSettingsLink } from "@/components/cookies/CookieSettingsLink";
 
@@ -40,6 +40,7 @@ export function Footer() {
           <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2 text-paper-400">
             {site.phone && <li><PhoneLink place="stopka" className="inline-block py-2.5 lg:py-0 font-semibold text-paper-100 hover:text-accent-light">{site.phone}</PhoneLink></li>}
             {site.email && <li><EmailLink place="stopka" className="inline-block py-2.5 lg:py-0 break-all hover:text-paper-200" /></li>}
+            {whatsappHref && <li><WhatsAppLink place="stopka" className="inline-block py-2.5 lg:py-0 hover:text-paper-200">WhatsApp</WhatsAppLink></li>}
             {addressLine && <li className="py-2.5 lg:py-0">Baza: {addressLine}</li>}
             {site.nip && <li>NIP {site.nip}</li>}
             <li><AskLink className="inline-block py-2.5 lg:py-0 font-semibold text-accent-light hover:text-paper-100">Zapytaj o&nbsp;wycenę</AskLink></li>

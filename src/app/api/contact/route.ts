@@ -106,17 +106,20 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "brak";
   if (zaCzesto(ip)) return json({ komunikat: `Wysłano już kilka zapytań. Spróbuj ponownie za 10 minut.${zadzwon}` }, 429);
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO } = process.env;
+  const { SMTP_PASS, MAIL_FROM, MAIL_TO } = process.env;
+  // Wystarczy SMTP_PASS. Pozostałe zmienne są potrzebne tylko przy innej skrzynce lub serwerze.
+  const SMTP_HOST = process.env.SMTP_HOST || (SMTP_PASS ? site.mail.host : "");
+  const SMTP_USER = process.env.SMTP_USER || (SMTP_PASS ? site.email : "");
   const odbiorca = MAIL_TO || site.email;
   const nadawca = MAIL_FROM || SMTP_USER;
   const formspree = process.env.FORMSPREE_ENDPOINT;
   if (!SMTP_HOST && formspree) return wyslijPrzezFormspree(formspree, pola, zalaczniki.length);
   if (!SMTP_HOST || !odbiorca || !nadawca) {
-    console.error("Formularz: brak konfiguracji wysyłki. Uzupełnij .env.local według .env.example.");
+    console.error("Formularz: brak konfiguracji wysyłki. Dodaj SMTP_PASS (hasło do skrzynki) w Vercel → Environment Variables i opublikuj stronę ponownie.");
     return json({ komunikat: `Formularz nie jest jeszcze połączony ze skrzynką e-mail, więc zapytanie nie zostało wysłane.${zadzwon}` }, 503);
   }
 
-  const port = Number(SMTP_PORT) || 465;
+  const port = Number(process.env.SMTP_PORT) || site.mail.port;
   try {
     await nodemailer
       .createTransport({
@@ -148,7 +151,12 @@ export async function POST(req: Request) {
         ].join("\n"),
       });
   } catch (e) {
-    console.error("Formularz: błąd wysyłki", e);
+    const kod = (e as { code?: string }).code;
+    const podpowiedz =
+      kod === "EAUTH" ? "Serwer odrzucił login lub hasło. Popraw SMTP_PASS."
+      : kod === "EDNS" || kod === "ENOTFOUND" || kod === "ECONNECTION" || kod === "ETIMEDOUT" || kod === "ESOCKET" ? "Brak połączenia z serwerem poczty. Sprawdź SMTP_HOST i SMTP_PORT."
+      : "";
+    console.error("Formularz: błąd wysyłki.", podpowiedz, e);
     return json({ komunikat: `Nie udało się wysłać zapytania. Spróbuj ponownie za chwilę.${zadzwon}` }, 502);
   }
   return json({ ok: true }, 200);

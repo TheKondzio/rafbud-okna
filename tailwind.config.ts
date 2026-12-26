@@ -22,6 +22,7 @@ const config: Config = {
           500: "#8b909b", // tekst wyciszony / meta
           600: "#5f6470", // bardzo wyciszony — ikony placeholderów
         },
+        whatsapp: "#25d366",
         accent: {
           DEFAULT: "#2f6fed", // niebieski akcent marki — jedyne miejsce do zmiany odcienia
           light: "#5b8ff9",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
-import { phoneE164, site } from "@/data/site";
+import { phoneE164, site, whatsappHref } from "@/data/site";
 import { trackConversion, trackEvent } from "@/lib/tracking";
 
 type Props = { children: ReactNode; className?: string; service?: string; place?: string; onClick?: () => void };
@@ -27,11 +27,12 @@ export function AskLink({ children, className, service, place, onClick }: Props)
 }
 
 /** Dzwoni pod numer z src/data/site.ts. Dopóki numeru brak, prowadzi do formularza. */
-export function PhoneLink({ children, className, place, onClick }: Omit<Props, "service">) {
+export function PhoneLink({ children, className, place, label, onClick }: Omit<Props, "service"> & { label?: string }) {
   if (!phoneE164) return <AskLink className={className} place={place} onClick={onClick}>{children}</AskLink>;
   return (
     <a
       href={`tel:${phoneE164}`}
+      aria-label={label}
       className={className}
       onClick={() => {
         onClick?.();
@@ -48,6 +49,26 @@ export function EmailLink({ children, className, place }: Pick<Props, "className
   return (
     <a href={`mailto:${site.email}`} className={className} onClick={() => trackEvent("click_email", { place })}>
       {children ?? site.email}
+    </a>
+  );
+}
+
+/** Otwiera rozmowę na WhatsApp. Znika, gdy w site.ts ustawisz whatsapp: false. */
+export function WhatsAppLink({ children, className, place, label }: Pick<Props, "children" | "className" | "place"> & { label?: string }) {
+  if (!whatsappHref) return null;
+  return (
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className={className}
+      onClick={() => {
+        trackEvent("click_whatsapp", { place });
+        trackConversion("whatsapp");
+      }}
+    >
+      {children}
     </a>
   );
 }
