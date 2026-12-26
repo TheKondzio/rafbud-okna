@@ -10,7 +10,7 @@ import { CookieConsentBanner } from "@/components/cookies/CookieConsentBanner";
 const home = pageMetadata({
   title: "Okna Kraków – sprzedaż, montaż i serwis okien | RAF-BUD",
   absoluteTitle: true,
-  description: "Montaż, wymiana i serwis okien w Krakowie i okolicach. Okna PCV, moskitiery, parapety, regulacja i naprawa. Zapytaj RAF-BUD o bezpłatną wycenę.",
+  description: "Sprzedaż, montaż, wymiana i serwis okien w Krakowie i okolicach. Regulacja, naprawa, moskitiery i parapety. Zadzwoń i zamów bezpłatną wycenę.",
   path: "/",
 });
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { getStoredConsent, OPEN_SETTINGS_EVENT, storeConsent } from "@/lib/cookieConsent";
 
-const hasAnyGoogleTag = Boolean(site.googleTag.ga4Id || site.googleTag.adsId);
+const hasAnyGoogleTag = Boolean(site.googleTag.gtmId || site.googleTag.ga4Id || site.googleTag.adsId);
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);

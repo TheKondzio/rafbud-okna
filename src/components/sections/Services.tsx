@@ -14,11 +14,14 @@ export function Services() {
           <div className="mt-12">
             <ServiceGrid services={services.filter((s) => s.onHomepage)} featured />
           </div>
-          <p className="mt-8 text-sm text-paper-300">
-            Okno trze, wieje albo się zacina? Zobacz też:{" "}
-            <Link href="/regulacja-okien-krakow" className="font-semibold text-accent-light hover:text-paper-100">regulacja okien</Link>{" "}i{" "}
-            <Link href="/naprawa-okien-krakow" className="font-semibold text-accent-light hover:text-paper-100">naprawa okien</Link>.
-          </p>
+          <h3 className="mt-10 font-display text-lg font-semibold text-paper-100">Potrzebujesz czegoś konkretnego?</h3>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {services.filter((s) => !s.onHomepage).map((s) => (
+              <li key={s.slug}>
+                <Link href={`/${s.slug}`} className="block rounded border border-ink-700 bg-ink-900 px-4 py-3 text-sm font-semibold text-paper-100 transition-colors hover:border-accent-light">{s.navLabel}</Link>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </Container>
     </section>

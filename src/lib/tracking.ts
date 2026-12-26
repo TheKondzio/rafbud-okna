@@ -1,11 +1,11 @@
 import { site } from "@/data/site";
 import { getStoredConsent } from "@/lib/cookieConsent";
 
-// Śledzenie zdarzeń strony. Działa w trzech warstwach i w żadnej nie
-// zakłada, że gtag istnieje:
+// Śledzenie zdarzeń strony. Bez zgody w banerze cookies nic nie jest zapisywane
+// ani wysyłane. Po zgodzie działają trzy warstwy:
 //
-// 1) dataLayer.push({ event, ... }) — format zgodny z Google Tag Manager. Jeśli
-//    kiedyś dodasz GTM, zdarzenia są już gotowe (wyzwalacze „Zdarzenie własne”
+// 1) dataLayer.push({ event, ... }) — format zgodny z Google Tag Manager. Po
+//    wpisaniu gtmId w site.ts zdarzenia są gotowe (wyzwalacze „Zdarzenie własne”
 //    o nazwach z listy poniżej), bez zmian w kodzie strony.
 // 2) gtag('event', ...) — zdarzenia GA4. gtag istnieje WYŁĄCZNIE po zgodzie
 //    użytkownika w banerze cookies (patrz components/cookies/GoogleTag.tsx),
@@ -31,16 +31,20 @@ export type ConversionKey = "lead" | "phone" | "whatsapp";
 export function trackEvent(name: TrackedEvent, params: Params = {}) {
   if (typeof window === "undefined") return;
 
+  const consent = getStoredConsent();
+  if (!consent?.analytics && !consent?.marketing) return;
+
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: name, ...params });
 
-  if (typeof window.gtag === "function") {
+  // Przy GTM wystarczy wpis w dataLayer. Druga wysyłka policzyłaby zdarzenie dwa razy.
+  if (!site.googleTag.gtmId && typeof window.gtag === "function") {
     window.gtag("event", name, params);
   }
 }
 
 export function trackConversion(key: ConversionKey) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || site.googleTag.gtmId) return; // przy GTM konwersje ustawia się w Menedżerze tagów
   const sendTo = site.googleTag.conversions[key];
   if (!sendTo) return; // etykieta nie została jeszcze wpisana w site.ts
   // gtag istnieje już przy samej zgodzie analitycznej, więc to nie wystarcza:

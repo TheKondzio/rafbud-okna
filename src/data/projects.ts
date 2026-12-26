@@ -3,12 +3,15 @@ import { site } from "@/data/site";
 
 /** Kategorie realizacji: nazwa, folder na zdjęcia i usługi, przy których się pokazują. */
 export const categoryMap: { name: ProjectCategory; folder: string; services: string[] }[] = [
+  { name: "Okna i przeszklenia", folder: "okna-i-przeszklenia", services: ["okna-krakow"] },
   { name: "Montaż w domach", folder: "montaz-w-domach", services: ["montaz-okien-krakow"] },
-  { name: "Wymiana starych okien", folder: "wymiana-starych-okien", services: ["wymiana-okien-krakow", "naprawa-okien-krakow", "regulacja-okien-krakow", "serwis-okien-krakow"] },
-  { name: "Okna PCV", folder: "okna-pcv", services: ["sprzedaz-okien-krakow", "drzwi-balkonowe-krakow"] },
-  { name: "Moskitiery", folder: "moskitiery", services: ["moskitiery-krakow"] },
-  { name: "Parapety", folder: "parapety", services: ["parapety-krakow"] },
+  { name: "Wymiana starych okien", folder: "wymiana-starych-okien", services: ["wymiana-okien-krakow"] },
+  { name: "Drzwi tarasowe", folder: "drzwi-tarasowe", services: ["drzwi-balkonowe-krakow"] },
+  { name: "Drzwi wejściowe", folder: "drzwi-wejsciowe", services: [] },
+  { name: "Moskitiery", folder: "moskitiery", services: ["moskitiery-krakow", "montaz-moskitier-krakow"] },
+  { name: "Parapety", folder: "parapety", services: ["parapety-krakow", "montaz-parapetow-krakow"] },
   { name: "Obróbki okienne", folder: "obrobki-okienne", services: ["obrobka-okien-krakow"] },
+  { name: "Okna dachowe", folder: "okna-dachowe", services: [] },
 ];
 
 export const projectCategories = categoryMap.map((c) => c.name);

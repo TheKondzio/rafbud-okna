@@ -1,4 +1,4 @@
-import { PhoneLink } from "@/components/ui/ContactLinks";
+import { EmailLink, PhoneLink } from "@/components/ui/ContactLinks";
 import { IconMail, IconPhone, IconPin, IconWhatsapp } from "@/components/ui/icons";
 import { addressLine, site, whatsappHref } from "@/data/site";
 
@@ -30,10 +30,10 @@ export function ContactCards() {
         </a>
       )}
       {site.email && (
-        <a href={`mailto:${site.email}`} className={card}>
+        <EmailLink place="kontakt" className={card}>
           <span className={icon}><IconMail className="h-5 w-5" /></span>
           <span className="break-all font-medium">{site.email}</span>
-        </a>
+        </EmailLink>
       )}
       <div className={card}>
         <span className={icon}><IconPin className="h-5 w-5" /></span>
@@ -47,7 +47,8 @@ export function ContactCards() {
         <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent-light">
           <li>liczba okien i&nbsp;przybliżone wymiary,</li>
           <li>przy serwisie: opis usterki i&nbsp;producent okuć,</li>
-          <li>miejscowość i&nbsp;piętro.</li>
+          <li>miejscowość i&nbsp;piętro,</li>
+          <li>zdjęcia okien, najlepiej jedno z&nbsp;daleka i&nbsp;jedno z&nbsp;bliska.</li>
         </ul>
       </div>
     </div>

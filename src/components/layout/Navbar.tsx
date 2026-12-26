@@ -22,7 +22,7 @@ export function Navbar() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map((link) =>
             link.children ? (
               // Dropdown desktop: panel jest ZAWSZE w DOM (crawlable, działa bez JS),
@@ -62,14 +62,21 @@ export function Navbar() {
 
         <div className="hidden items-center gap-4 lg:flex">
           {site.phone && (
-            <PhoneLink place="naglowek" className="hidden items-center gap-2 whitespace-nowrap text-sm font-medium text-paper-300 hover:text-paper-100 xl:flex">
+            <PhoneLink place="naglowek" className="hidden items-center gap-2 whitespace-nowrap text-sm font-medium text-paper-100 hover:text-accent-light lg:flex">
               <IconPhone className="h-4 w-4" />
               {site.phone}
             </PhoneLink>
           )}
-          <AskLink className={cn(btnPrimary, "whitespace-nowrap text-xs")}>Zapytaj o wycenę</AskLink>
+          <AskLink place="naglowek" className={cn(btnPrimary, "whitespace-nowrap text-xs")}>Bezpłatna wycena</AskLink>
         </div>
 
+        <div className="flex items-center gap-1 lg:hidden">
+        {site.phone && (
+          <PhoneLink place="naglowek-mobilny" className="flex h-11 items-center gap-1.5 whitespace-nowrap px-1 text-sm font-semibold text-paper-100">
+            <IconPhone className="h-4 w-4 max-[359px]:hidden text-accent-light" />
+            {site.phone.replace(/^\+48\s*/, "")}
+          </PhoneLink>
+        )}
         <button
           type="button"
           aria-label={open ? "Zamknij menu" : "Otwórz menu"}
@@ -79,6 +86,7 @@ export function Navbar() {
         >
           {open ? <IconClose className="h-6 w-6" /> : <IconMenu className="h-6 w-6" />}
         </button>
+        </div>
       </Container>
 
       {/* Panel mobile — zawsze w DOM (ukryty przez CSS `hidden`, nie odmontowany),
@@ -132,7 +140,7 @@ export function Navbar() {
                 {site.phone}
               </PhoneLink>
             )}
-            <AskLink className={cn(btnPrimary, "w-full")} onClick={() => setOpen(false)}>Zapytaj o wycenę</AskLink>
+            <AskLink className={cn(btnPrimary, "w-full")} onClick={() => setOpen(false)}>Zamów bezpłatną wycenę</AskLink>
           </div>
         </Container>
       </div>

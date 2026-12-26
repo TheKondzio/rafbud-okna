@@ -5,18 +5,36 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { serviceOptions } from "@/data/services";
 import { trackConversion, trackEvent } from "@/lib/tracking";
-import { sprawdz, type Bledy, type Pola } from "@/lib/leadValidation";
+import { LIMIT_BAJTOW, LIMIT_ZDJEC, sprawdz, type Bledy, type Pola } from "@/lib/leadValidation";
 import { cn } from "@/lib/cn";
 
 const input =
   "w-full rounded border border-ink-600 bg-ink-950 px-3.5 py-3 text-base text-paper-100 placeholder:text-paper-500 focus:border-accent-light focus:outline-none aria-[invalid=true]:border-red-400";
+
+/** Zmniejsza zdjęcie z telefonu do maks. 1600 px, żeby formularz wysyłał się szybko także przez sieć komórkową. */
+async function zmniejsz(plik: File): Promise<File> {
+  try {
+    const bmp = await createImageBitmap(plik, { imageOrientation: "from-image" });
+    const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * s);
+    c.height = Math.round(bmp.height * s);
+    c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", 0.78));
+    if (!blob || (blob.size >= plik.size && plik.type === "image/jpeg")) return plik;
+    return new File([blob], plik.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+  } catch {
+    return plik; // np. HEIC w przeglądarce, która go nie odczytuje – wysyłamy oryginał
+  }
+}
 
 const puste: Pola = { imie: "", telefon: "", miejscowosc: "", usluga: "", wiadomosc: "", zgoda: false };
 
 export function LeadForm({ usluga = "", compact = false }: { usluga?: string; compact?: boolean }) {
   const [pola, setPola] = useState<Pola>({ ...puste, usluga });
   const [bledy, setBledy] = useState<Bledy>({});
-  const [stan, setStan] = useState<"gotowy" | "wysylanie" | "wyslane">("gotowy");
+  const [zdjecia, setZdjecia] = useState<File[]>([]);
+  const [stan, setStan] = useState<"gotowy" | "zdjecia" | "wysylanie" | "wyslane">("gotowy");
   const [komunikat, setKomunikat] = useState("");
   const start = useRef(0);
   const form = useRef<HTMLFormElement>(null);
@@ -33,10 +51,34 @@ export function LeadForm({ usluga = "", compact = false }: { usluga?: string; co
     if (stan === "wyslane") potwierdzenie.current?.focus();
   }, [stan]);
 
+  const zaczety = useRef(false);
   const ustaw = <K extends keyof Pola>(k: K, v: Pola[K]) => {
+    if (!zaczety.current) {
+      zaczety.current = true;
+      trackEvent("form_start");
+    }
     setPola((p) => ({ ...p, [k]: v }));
     setBledy((b) => ({ ...b, [k]: undefined }));
   };
+
+  async function dodaj(lista: FileList | null) {
+    if (!lista?.length) return;
+    const nowe = [...lista].filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
+    setStan("zdjecia");
+    const male: File[] = [];
+    for (const f of nowe.slice(0, LIMIT_ZDJEC - zdjecia.length)) male.push(await zmniejsz(f));
+    const razem = [...zdjecia, ...male];
+    let blad: string | undefined;
+    if (nowe.length < lista.length) blad = "Dodaj pliki graficzne, np. JPG lub PNG.";
+    else if (zdjecia.length + nowe.length > LIMIT_ZDJEC) blad = `Możesz dodać maksymalnie ${LIMIT_ZDJEC} zdjęć.`;
+    while (razem.reduce((s, f) => s + f.size, 0) > LIMIT_BAJTOW) {
+      razem.pop();
+      blad = "Część zdjęć była za duża i nie została dodana. Łącznie mogą mieć do 4 MB.";
+    }
+    setZdjecia(razem);
+    setBledy((b) => ({ ...b, zdjecia: blad }));
+    setStan("gotowy");
+  }
 
   async function wyslij(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,6 +96,7 @@ export function LeadForm({ usluga = "", compact = false }: { usluga?: string; co
     d.append("strona_www", (e.currentTarget.elements.namedItem("strona_www") as HTMLInputElement).value);
     d.append("czas", String(Date.now() - start.current));
     d.append("adres", location.pathname);
+    zdjecia.forEach((z) => d.append("zdjecia", z));
     try {
       const r = await fetch("/api/contact", { method: "POST", body: d });
       const odp = (await r.json().catch(() => ({}))) as { bledy?: Bledy; komunikat?: string };
@@ -61,6 +104,7 @@ export function LeadForm({ usluga = "", compact = false }: { usluga?: string; co
         trackEvent("generate_lead", { service: pola.usluga }); // bez danych osobowych
         trackConversion("lead");
         setPola(puste);
+        setZdjecia([]);
         setStan("wyslane");
         return;
       }
@@ -120,6 +164,27 @@ export function LeadForm({ usluga = "", compact = false }: { usluga?: string; co
           {blad("wiadomosc")}
         </div>
 
+        <div className={full}>
+          <span className={etykieta}>Zdjęcia okien <span className="normal-case text-paper-500">(opcjonalnie, do {LIMIT_ZDJEC})</span></span>
+          {zdjecia.length < LIMIT_ZDJEC && (
+            <label className="flex cursor-pointer items-center justify-center rounded border border-dashed border-ink-600 bg-ink-950 px-4 py-3.5 text-sm font-semibold text-paper-200 transition-colors hover:border-accent-light has-[:focus-visible]:border-accent-light has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-light">
+              {stan === "zdjecia" ? "Przygotowujemy zdjęcia…" : "Dodaj zdjęcia z telefonu lub komputera"}
+              <input type="file" name="zdjecia" accept="image/*,.heic,.heif" multiple className="sr-only" disabled={stan !== "gotowy"} onChange={(e) => { const el = e.target; void dodaj(el.files).then(() => { el.value = ""; }); }} />
+            </label>
+          )}
+          {zdjecia.length > 0 && (
+            <ul className="mt-2 space-y-1.5">
+              {zdjecia.map((z, i) => (
+                <li key={`${z.name}-${i}`} className="flex items-center justify-between gap-3 rounded bg-ink-950 pl-3 text-sm text-paper-300">
+                  <span className="truncate">{z.name}</span>
+                  <button type="button" onClick={() => { setZdjecia((l) => l.filter((_, n) => n !== i)); setBledy((b) => ({ ...b, zdjecia: undefined })); }} aria-label={`Usuń zdjęcie ${z.name}`} className="shrink-0 px-3 py-2.5 font-semibold text-accent-light hover:text-paper-100">Usuń</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {blad("zdjecia")}
+        </div>
+
         {/* Pułapka na boty, niewidoczna dla ludzi */}
         <div className="absolute -left-[9999px]" aria-hidden>
           <label>Strona www<input name="strona_www" tabIndex={-1} autoComplete="off" /></label>
@@ -138,7 +203,7 @@ export function LeadForm({ usluga = "", compact = false }: { usluga?: string; co
 
         <div className={full}>
           <button type="submit" disabled={stan !== "gotowy"} className="w-full rounded bg-accent px-5 py-3.5 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-accent-dark disabled:opacity-60">
-            {stan === "wysylanie" ? "Wysyłamy…" : "WYŚLIJ ZAPYTANIE"}
+            {stan === "wysylanie" ? "Wysyłamy…" : "WYŚLIJ I ZAMÓW WYCENĘ"}
           </button>
           <p role="alert" className="mt-3 text-red-400 empty:hidden">{komunikat}</p>
         </div>

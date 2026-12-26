@@ -54,7 +54,7 @@ export const localSeoPages: LocalSeoPage[] = [
       { question: "Czy duże okno tarasowe będzie zimne?", answer: "Nie musi. Decyduje współczynnik Uw całego okna i staranne wykonanie progu. Najwięcej ciepła ucieka zwykle przez źle podparty lub nieuszczelniony dół." },
       { question: "Kiedy zgłosić się w sprawie okien do nowego domu?", answer: "Najlepiej, gdy znasz już wymiary z projektu, ale przed ostatecznym murowaniem otworów. Wtedy łatwo skorygować wysokość progu i parapetu." },
     ],
-    featured: ["drzwi-balkonowe-krakow", "sprzedaz-okien-krakow", "montaz-okien-krakow"],
+    featured: ["drzwi-balkonowe-krakow", "okna-krakow", "montaz-okien-krakow"],
   },
   {
     slug: "okna-niepolomice", city: "Niepołomice", inCity: "w Niepołomicach", lat: 50.034, lon: 20.2171,
@@ -88,7 +88,7 @@ export const localSeoPages: LocalSeoPage[] = [
       { question: "Czy wystarczy wymienić same szyby na cichsze?", answer: "Czasem tak, jeśli rama i okucia są w dobrym stanie, a profil przyjmie grubszy i cięższy pakiet. Trzeba to sprawdzić na miejscu." },
       { question: "Czy regulacja okien zmniejszy hałas?", answer: "Jeżeli skrzydło nie dociska równo do uszczelek, to tak. Dźwięk przechodzi tymi samymi szparami co powietrze, dlatego od regulacji warto zacząć." },
     ],
-    featured: ["sprzedaz-okien-krakow", "wymiana-okien-krakow", "regulacja-okien-krakow"],
+    featured: ["okna-krakow", "wymiana-okien-krakow", "regulacja-okien-krakow"],
   },
   {
     slug: "okna-zielonki", city: "Zielonki", inCity: "w Zielonkach", lat: 50.1178, lon: 19.9219,
@@ -105,7 +105,7 @@ export const localSeoPages: LocalSeoPage[] = [
       { question: "Czy okna montuje się przed ociepleniem, czy po?", answer: "Najczęściej przed ociepleniem elewacji, żeby izolacja mogła zajść na ramę. Szczegóły zależą od tego, w której warstwie ściany stoi okno." },
       { question: "Czy zmierzycie okna na podstawie projektu?", answer: "Projekt wystarczy do wstępnej wyceny. Do zamówienia potrzebny jest pomiar gotowych otworów." },
     ],
-    featured: ["montaz-okien-krakow", "sprzedaz-okien-krakow", "obrobka-okien-krakow"],
+    featured: ["montaz-okien-krakow", "okna-krakow", "obrobka-okien-krakow"],
   },
   {
     slug: "okna-modlniczka", city: "Modlniczka", inCity: "w Modlniczce", lat: 50.1222, lon: 19.8625,
@@ -191,7 +191,7 @@ export const localSeoPages: LocalSeoPage[] = [
       { question: "Czy okleina na oknach blaknie?", answer: "Okleiny są projektowane z myślą o słońcu, ale ciemne kolory mocniej się nagrzewają. Od strony południowej zapytaj o warunki gwarancji producenta." },
       { question: "Czy okna w okleinie są trudniejsze w czyszczeniu?", answer: "Nie. Wystarczy miękka ściereczka i łagodny detergent. Nie używaj środków ściernych ani rozpuszczalników." },
     ],
-    featured: ["sprzedaz-okien-krakow", "parapety-krakow", "montaz-okien-krakow"],
+    featured: ["okna-krakow", "parapety-krakow", "montaz-okien-krakow"],
   },
   {
     slug: "okna-andrychow", city: "Andrychów", inCity: "w Andrychowie", lat: 49.855, lon: 19.3414,

@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 // Homepage pokazuje skrót najważniejszych pytań ogólnych — pełna lista
 // (plus pytania per usługa) jest na dedykowanej stronie /faq.
-const homepageFaq = faqItems.slice(0, 4);
+const homepageFaq = faqItems.slice(0, 8);
 
 export function Faq() {
   return (

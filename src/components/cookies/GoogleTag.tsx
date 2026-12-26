@@ -12,7 +12,10 @@ declare global {
   }
 }
 
-const { ga4Id, adsId } = site.googleTag;
+const { gtmId } = site.googleTag;
+// Gdy działa GTM, GA4 i Ads uruchamia Menedżer tagów. Strona nie ładuje ich drugi raz.
+const ga4Id = gtmId ? "" : site.googleTag.ga4Id;
+const adsId = gtmId ? "" : site.googleTag.adsId;
 
 // gtag MUSI wkładać do dataLayer obiekt `arguments` (nie zwykłą tablicę) — tak
 // działa oficjalny snippet Google; inaczej komendy są ignorowane.
@@ -39,7 +42,7 @@ function ensureGtag() {
 export function GoogleTag() {
   const [consent, setConsent] = useState<ConsentState | null>(null);
   const initialised = useRef(false);
-  const configured = useRef({ ga4: false, ads: false });
+  const configured = useRef({ ga4: false, ads: false, gtm: false });
 
   useEffect(() => {
     // localStorage istnieje dopiero w przeglądarce, więc odczyt musi być po zamontowaniu.
@@ -56,7 +59,7 @@ export function GoogleTag() {
   const wantsMarketing = Boolean(consent?.marketing) && Boolean(adsId);
 
   useEffect(() => {
-    if (!consent || (!ga4Id && !adsId)) return; // brak decyzji albo ID — nic nie robimy
+    if (!consent || (!gtmId && !ga4Id && !adsId)) return; // brak decyzji albo ID — nic nie robimy
 
     const gtag = ensureGtag();
     if (!initialised.current) {
@@ -66,7 +69,7 @@ export function GoogleTag() {
         ad_personalization: "denied",
         analytics_storage: "denied",
       });
-      gtag("js", new Date());
+      if (!gtmId) gtag("js", new Date());
       initialised.current = true;
     }
 
@@ -78,6 +81,15 @@ export function GoogleTag() {
       ad_personalization: marketing,
     });
 
+    // Kontener GTM startuje dopiero po ustawieniu zgód powyżej, więc tagi od razu znają decyzję.
+    if (gtmId && (consent.analytics || consent.marketing) && !configured.current.gtm) {
+      window.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+      document.head.appendChild(script);
+      configured.current.gtm = true;
+    }
     if (wantsAnalytics && !configured.current.ga4) {
       gtag("config", ga4Id);
       configured.current.ga4 = true;

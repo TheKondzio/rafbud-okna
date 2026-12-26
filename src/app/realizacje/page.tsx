@@ -10,9 +10,9 @@ import { getPublishedProjects } from "@/lib/supabase/publicProjects";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Realizacje: okna, moskitiery i parapety, Kraków",
+  title: "Realizacje: okna, przeszklenia i moskitiery",
   description:
-    "Galeria okien, moskitier, parapetów i obróbek okiennych RAF-BUD z Krakowa i okolic. Wybierz kategorię, powiększ zdjęcia i zapytaj o wycenę.",
+    "Zdjęcia prac RAF-BUD: okna, duże przeszklenia, drzwi tarasowe, moskitiery, parapety i obróbki. Wybierz kategorię i zapytaj o bezpłatną wycenę.",
   path: "/realizacje",
 });
 

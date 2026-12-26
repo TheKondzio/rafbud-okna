@@ -12,11 +12,13 @@ export function businessSchema() {
   const sameAs = Object.values(site.social).filter(Boolean);
   return {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+    "@type": ["Organization", "LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": businessId,
     name: site.name,
     url: siteUrl,
     image: `${siteUrl}/img/og.jpg`,
+    logo: `${siteUrl}${site.logo || "/apple-icon.png"}`,
+    ...(site.social.google && { hasMap: site.social.google }),
     description: "Sprzedaż, montaż i serwis okien w Krakowie i okolicach.",
     ...(phoneE164 && { telephone: phoneE164 }),
     ...(site.email && { email: site.email }),

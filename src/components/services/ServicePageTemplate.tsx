@@ -7,7 +7,8 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { PhoneLink } from "@/components/ui/ContactLinks";
+import { AskLink, PhoneLink } from "@/components/ui/ContactLinks";
+import { btnPrimary, btnSecondary } from "@/components/ui/buttonStyles";
 import { IconPhone } from "@/components/ui/icons";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { WarmInstallDiagram } from "@/components/sections/WarmInstallDiagram";
@@ -64,6 +65,7 @@ export async function ServicePageTemplate({ service }: { service: Service }) {
                   ))}
                 </dl>
               </Block>
+              <Block title="Co zyskujesz"><Bullets items={service.benefits} /></Block>
               {service.signs && <Block title={service.signs.title}><Bullets items={service.signs.items} /></Block>}
               {service.sections.map((s) => (
                 <Block key={s.title} title={s.title}>
@@ -73,6 +75,19 @@ export async function ServicePageTemplate({ service }: { service: Service }) {
               ))}
               <Block title="Od czego zależy cena">
                 <p className="mt-4 text-base leading-relaxed text-paper-300">{nb(`Liczą się: ${service.priceFactors.join(", ")}. Wycena jest bezpłatna.`)}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <AskLink service={service.navLabel} place={`${service.slug}-cena`} className={btnPrimary}>Zamów bezpłatną wycenę</AskLink>
+                  <PhoneLink place={`${service.slug}-cena`} className={btnSecondary}><IconPhone className="h-4 w-4" /> Zadzwoń</PhoneLink>
+                </div>
+              </Block>
+              <Block title="Kraków i okolice">
+                <p className="mt-4 text-base leading-relaxed text-paper-300">{nb(service.areaNote)}</p>
+                <p className="mt-3 text-base leading-[2] text-paper-300">
+                  Dojeżdżamy między innymi do miejscowości:{" "}
+                  {localSeoPages.map((p, i) => (
+                    <span key={p.slug}>{i > 0 && ", "}<Link href={`/${p.slug}`} className="text-paper-200 underline decoration-ink-600 underline-offset-4 hover:text-accent-light">{p.city}</Link></span>
+                  ))}.
+                </p>
               </Block>
               <div id="faq">
                 <h2 className="font-display text-2xl font-semibold text-paper-100 sm:text-3xl">Pytania i&nbsp;odpowiedzi</h2>
@@ -82,8 +97,8 @@ export async function ServicePageTemplate({ service }: { service: Service }) {
 
             <div id="kontakt" className="scroll-mt-24 lg:[@media(min-height:66rem)]:sticky lg:[@media(min-height:66rem)]:top-24">
               <div className="rounded border border-ink-800 bg-ink-900 p-5 shadow-card sm:p-6">
-                <h2 className="font-display text-xl font-bold text-paper-100">Zapytaj o&nbsp;wycenę</h2>
-                <p className="mb-6 mt-2 text-sm text-paper-300">Odpowiemy telefonicznie i&nbsp;ustalimy szczegóły.</p>
+                <h2 className="font-display text-xl font-bold text-paper-100">Bezpłatna wycena</h2>
+                <p className="mb-6 mt-2 text-sm text-paper-300">Opisz sprawę, a&nbsp;oddzwonimy i&nbsp;ustalimy szczegóły.</p>
                 <LeadForm usluga={service.navLabel} compact />
                 {site.phone && (
                   <PhoneLink place={`${service.slug}-panel`} className="mt-5 flex items-center justify-center gap-2 border-t border-ink-800 pt-5 font-display text-lg font-bold text-paper-100 hover:text-accent-light">
@@ -109,12 +124,6 @@ export async function ServicePageTemplate({ service }: { service: Service }) {
         <Container>
           <SectionHeading title="Powiązane usługi" />
           <div className="mt-8"><ServiceGrid services={getRelatedServices(service)} /></div>
-          <p className="mt-10 max-w-4xl text-sm leading-[2.2] text-paper-400">
-            Oprócz Krakowa dojeżdżamy do miejscowości:{" "}
-            {localSeoPages.map((p, i) => (
-              <span key={p.slug}>{i > 0 && ", "}<Link href={`/${p.slug}`} className="text-paper-200 underline decoration-ink-600 underline-offset-4 hover:text-accent-light">{p.city}</Link></span>
-            ))}.
-          </p>
         </Container>
       </section>
     </>

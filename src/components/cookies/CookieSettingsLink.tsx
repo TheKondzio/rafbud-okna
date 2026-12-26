@@ -7,7 +7,7 @@ import { openCookieSettings } from "@/lib/cookieConsent";
 // użytkownik mógł zmienić albo wycofać zgodę (wycofanie ma być tak samo łatwe
 // jak jej udzielenie). Gdy w site.ts nie ma żadnego ID Google, nie ma czego
 // ustawiać, więc link się nie renderuje.
-const hasAnyGoogleTag = Boolean(site.googleTag.ga4Id || site.googleTag.adsId);
+const hasAnyGoogleTag = Boolean(site.googleTag.gtmId || site.googleTag.ga4Id || site.googleTag.adsId);
 
 export function CookieSettingsLink({ className }: { className?: string }) {
   if (!hasAnyGoogleTag) return null;

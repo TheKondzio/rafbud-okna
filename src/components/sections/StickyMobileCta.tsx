@@ -8,7 +8,7 @@ export function StickyMobileCta() {
       <PhoneLink place="pasek-mobilny" className="flex items-center justify-center gap-2 py-4 text-sm font-bold tracking-wide text-paper-100">
         <IconPhone className="h-5 w-5" /> ZADZWOŃ
       </PhoneLink>
-      <AskLink className="flex items-center justify-center bg-accent py-4 text-sm font-bold tracking-wide text-white">WYCENA</AskLink>
+      <AskLink place="pasek-mobilny" className="flex items-center justify-center bg-accent py-4 text-sm font-bold tracking-wide text-white">DARMOWA WYCENA</AskLink>
     </div>
   );
 }

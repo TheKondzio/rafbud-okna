@@ -1,6 +1,10 @@
 /** Wspólne zasady dla formularza w przeglądarce i dla serwera. */
+export const LIMIT_ZDJEC = 5;
+/** Suma załączników. Vercel przyjmuje do 4,5 MB na zapytanie. */
+export const LIMIT_BAJTOW = 4_000_000;
+
 export type Pola = { imie: string; telefon: string; miejscowosc: string; usluga: string; wiadomosc: string; zgoda: boolean };
-export type Bledy = Partial<Record<keyof Pola, string>>;
+export type Bledy = Partial<Record<keyof Pola | "zdjecia", string>>;
 
 export function sprawdz(p: Pola): Bledy {
   const b: Bledy = {};

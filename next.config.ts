@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
     // Zdjęcia realizacji wgrywane przez panel /admin leżą w Supabase Storage.
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },
+  async redirects() {
+    const to = (source: string, destination: string) => ({ source, destination, permanent: true });
+    return [
+      to("/sprzedaz-okien-krakow", "/okna-krakow"),
+      to("/montaz-moskitiery-krakow", "/montaz-moskitier-krakow"),
+      to("/montaz-drzwi-balkonowych-krakow", "/drzwi-balkonowe-krakow"),
+    ];
+  },
   async headers() {
     return [
       {

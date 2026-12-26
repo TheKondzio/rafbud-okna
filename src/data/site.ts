@@ -25,11 +25,14 @@ export const site = {
   address: { street: "", postalCode: "", city: "Kalwaria Zebrzydowska" },
   nip: "",
   regon: "",
+  // google = link do Profilu Firmy w Google (z przycisku „Udostępnij” w wizytówce).
   social: { facebook: "", instagram: "", google: "" },
+  // Link „Poproś o opinie” z Profilu Firmy. Kod QR prowadzi na /opinia, a ta strona przekierowuje tutaj.
+  googleReviewUrl: "",
 
-  // Logo: puste = napis „RAF-BUD”. Własne: wrzuć plik do public/img i wpisz np. "/img/logo.png".
-  logo: "",
-  heroBackgroundImage: "/img/hero.jpg",
+  // Logo na jasnym tle dla Google. Logo widoczne na stronie jest w src/components/layout/Logo.tsx.
+  logo: "/img/logo-rafbud.png",
+  heroBackgroundImage: "/img/dom-z-naroznym-przeszkleniem.jpg",
   // Mapa Google (ładuje się po kliknięciu). Możesz wkleić adres własnej mapy z „Moje mapy” → Umieść na stronie.
   googleMapEmbed: "https://www.google.com/maps?q=Krak%C3%B3w&hl=pl&z=10&output=embed",
 
@@ -38,7 +41,9 @@ export const site = {
 
   // Google Analytics 4 i Google Ads. Po wpisaniu ID pojawia się baner zgody,
   // a tag ładuje się dopiero po zgodzie. Puste = nic się nie ładuje.
+  // Wybierz JEDEN sposób: albo gtmId (wtedy GA4 i Ads ustawiasz w Menedżerze tagów), albo ga4Id/adsId.
   googleTag: {
+    gtmId: "", // "GTM-XXXXXXX"
     ga4Id: "", // "G-XXXXXXXXXX"
     adsId: "", // "AW-XXXXXXXXX"
     // Etykiety konwersji Google Ads: "AW-XXXXXXXXX/AbCdEf". Puste = nie wysyłamy.

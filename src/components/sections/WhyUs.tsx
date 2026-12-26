@@ -3,12 +3,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
 const reasons = [
-  { title: "Profesjonalne podejście", description: "Każde zlecenie traktujemy tak samo poważnie: wymianę okien w całym domu i jedną zacinającą się klamkę." },
-  { title: "Dokładne pomiary", description: "Mierzymy na miejscu i dobieramy produkty do Twoich otworów, a nie odwrotnie." },
-  { title: "Kompleksowa obsługa", description: "Okna, parapety, moskitiery i obróbka w jednym zleceniu. Nie musisz koordynować kilku ekip." },
-  { title: "Fachowy montaż", description: "Poziomujemy, mocujemy i uszczelniamy z myślą o tym, czego po wykończeniu już nie widać." },
-  { title: "Serwis i opieka po montażu", description: "Okna z czasem wymagają regulacji. Wiesz, do kogo wtedy zadzwonić." },
-  { title: "Bezpłatna wycena", description: "Najpierw poznajesz zakres prac i koszt, a dopiero potem decydujesz." },
+  { title: "Mierzymy u Ciebie", description: "Okno musi pasować do otworu w ścianie. Dlatego przed zamówieniem sprawdzamy wymiary i stan ościeży na miejscu." },
+  { title: "Najpierw sprawdzamy, czy da się naprawić", description: "Jeśli wystarczy regulacja albo nowa uszczelka, powiemy o tym, zamiast namawiać na nowe okna." },
+  { title: "Bierzemy też małe zlecenia", description: "Możesz zamówić wymianę okien w całym domu, ale też regulację jednego okna lub jedną moskitierę." },
+  { title: "Okna i wszystko wokół nich", description: "Parapety, moskitiery i obróbkę ościeży załatwisz razem z oknami, bez szukania kolejnych ekip." },
+  { title: "Odbiór razem z Tobą", description: "Po montażu otwieramy i zamykamy każde skrzydło. Widzisz, że wszystko działa, zanim zakończymy pracę." },
+  { title: "Cena przed rozpoczęciem prac", description: "Wycena jest bezpłatna i opisuje zakres. Dopiero wtedy decydujesz, czy zlecasz pracę." },
 ];
 
 export function WhyUs() {

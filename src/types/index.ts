@@ -15,6 +15,8 @@ export type Service = {
   metaDescription: string;
   scopeTitle: string;
   scope: Highlight[];
+  benefits: string[];
+  areaNote: string; // zdanie o obszarze działania
   signs?: { title: string; items: string[] };
   sections: { title: string; paragraphs: string[] }[];
   priceFactors: string[];
@@ -25,7 +27,10 @@ export type Service = {
 export type ProjectCategory =
   | "Montaż w domach"
   | "Wymiana starych okien"
-  | "Okna PCV"
+  | "Okna i przeszklenia"
+  | "Drzwi tarasowe"
+  | "Drzwi wejściowe"
+  | "Okna dachowe"
   | "Moskitiery"
   | "Parapety"
   | "Obróbki okienne";

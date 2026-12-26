@@ -30,7 +30,7 @@ export default function PolitykaPrywatnosci() {
 
       <h2>Jakie dane zbieramy i&nbsp;po co</h2>
       <ul>
-        <li><strong>Formularz wyceny:</strong> imię i&nbsp;nazwisko, numer telefonu, miejscowość, rodzaj usługi i&nbsp;treść wiadomości. Używamy ich, żeby odpowiedzieć i&nbsp;przygotować wycenę. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania przed zawarciem umowy podejmowane na Twoje żądanie (art. 6 ust. 1 lit. b RODO).</li>
+        <li><strong>Formularz wyceny:</strong> imię i&nbsp;nazwisko, numer telefonu, miejscowość, rodzaj usługi, treść wiadomości i&nbsp;zdjęcia, jeśli je dołączysz. Używamy ich, żeby odpowiedzieć i&nbsp;przygotować wycenę. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz działania przed zawarciem umowy podejmowane na Twoje żądanie (art. 6 ust. 1 lit. b RODO).</li>
         <li><strong>Telefon i&nbsp;e-mail:</strong> dane podane w&nbsp;rozmowie lub wiadomości przetwarzamy w&nbsp;tym samym celu.</li>
         <li><strong>Bezpieczeństwo:</strong> serwer przetwarza adres IP, żeby ograniczać spam i&nbsp;nadużycia. To nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
         <li><strong>Realizacja zlecenia:</strong> gdy zawrzemy umowę, przetwarzamy dane potrzebne do jej wykonania i&nbsp;rozliczenia (art. 6 ust. 1 lit. b i&nbsp;c RODO).</li>

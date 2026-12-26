@@ -9,7 +9,7 @@ export const revalidate = 3600; // nowe realizacje trafiają tu bez publikowania
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const at = (path: string, priority: number, images?: string[]) => ({ url: `${siteUrl}${path}`, priority, ...(images && { images: images.map((i) => siteUrl + i) }) });
   return [
-    at("", 1, ["/img/hero.jpg"]),
+    at("", 1, ["/img/dom-z-naroznym-przeszkleniem.jpg"]),
     at("/uslugi", 0.9),
     ...services.map((s) => at(`/${s.slug}`, 0.9, [s.image])),
     ...localSeoPages.map((p) => at(`/${p.slug}`, 0.7)),

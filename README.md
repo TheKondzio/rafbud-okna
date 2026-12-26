@@ -13,10 +13,10 @@ Otwórz http://localhost:3000.
 
 ## Co uzupełnić przed publikacją
 
-1. **Dane firmy: `src/data/site.ts`.** Telefon, e-mail i miejscowość są wpisane. Uzupełnij pełną nazwę, ulicę, kod i NIP. Domena, godziny, godziny, profile, GA4, Google Ads i Search Console są w jednym pliku.
+1. **Dane firmy: `src/data/site.ts`.** Telefon, e-mail i miejscowość są wpisane. Uzupełnij pełną nazwę, ulicę, kod i NIP. Domena, godziny, profile, link do opinii, Menedżer tagów, GA4 i Search Console są w tym samym pliku.
 2. **Formularz: `.env.local`** (wzór: `.env.example`; na serwerze: Environment Variables).
    - Domena strony jest w `src/data/site.ts` (pole `domain`). Sprawdź ją przed publikacją, bo trafia do Google.
-   - Formularz: dane SMTP skrzynki albo własny adres Formspree. Bez tego klient widzi komunikat, że zapytanie nie zostało wysłane.
+   - Formularz: dane SMTP skrzynki albo własny adres Formspree. Bez tego klient widzi komunikat, że zapytanie nie zostało wysłane. Zdjęcia (do 5, razem do 4 MB) przychodzą jako załączniki tylko przy SMTP.
 3. **Polityki prywatności i cookies** to wzory dopasowane do działania strony. Powinien je sprawdzić prawnik.
 
 ## Realizacje: dwa sposoby
@@ -47,6 +47,12 @@ Nowy wpis w `services.ts` lub `localSeo.ts` sam tworzy podstronę, pozycję w me
 
 Po publikacji dodaj domenę w Google Search Console i zgłoś `/sitemap.xml`. W Profilu Firmy w Google wpisz tę samą nazwę, adres i telefon co na stronie.
 
+## Google
+
+- **Menedżer tagów albo GA4:** wpisz `gtmId` **albo** `ga4Id` w `src/data/site.ts`. Baner zgody pojawi się sam. Bez zgody nic nie jest wysyłane.
+- **Zdarzenia:** `generate_lead` (wysłany formularz), `click_to_call` (telefon), `cta_click` (przycisk wyceny), `click_email`, `form_start`.
+- **Opinie:** wpisz `googleReviewUrl`. Adres `/opinia` (z kodu QR) przekieruje klienta do Google. Bez linku prowadzi na stronę kontaktu.
+
 ## Prawa do obrazów i krojów pisma
 
-Obrazy w `public/img` i pliki `demo-…` to wizualizacje 3D przygotowane dla tej strony, z tłem z map otoczenia Poly Haven (CC0). Nie przedstawiają prac firmy. Kroje Inter i Sora: licencja OFL (`public/fonts`).
+Zdjęcia w `public/realizacje` i większość w `public/img` to zdjęcia firmy, bez danych GPS. Wizualizacjami 3D (tło: Poly Haven, CC0) są tylko: `serwis.jpg`, `serwis2.jpg`, `uchylone.jpg`, `krawedz-skrzydla.jpg`. Kroje Inter i Sora: licencja OFL (`public/fonts`).
